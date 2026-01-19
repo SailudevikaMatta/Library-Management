@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}
+    Active Transactions
+{% endblock %}
+{% block content %}
+    {% if not transactions %}
+        <h2>There are no active transactions</h2>
+    {% endif %}
+    <div class="active-transactions-container">
+        <table>
+            <thead>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Branch of Student</th>
+                <th>Book Name</th>
+                <th>Issue Date</th>
+            </thead>
+            <tbody>
+            {% for transaction in transactions %}
+                <tr>
+                    <td>{{ transaction.students.student_id }}</td>
+                    <td>{{ transaction.students.name }}</td>
+                    <td>{{ transaction.students.branches.branch_name }}</td>
+                    <td>{{ transaction.books.title }}</td>
+                    <td>{{ transaction.issued_date }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
